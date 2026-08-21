@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tolls Spam Gmail</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#020617,#082f49);
+    color:#fff;
+}
+
+.box{
+    width:100%;
+    max-width:430px;
+    padding:30px;
+    background:#0f172a;
+    border:1px solid #0ea5e9;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(14,165,233,.3);
+}
+
+h1{
+    text-align:center;
+    color:#22d3ee;
+    margin-bottom:8px;
+}
+
+.info{
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+input,textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #334155;
+    border-radius:10px;
+    background:#020617;
+    color:#fff;
+    font-size:16px;
+    outline:none;
+}
+
+textarea{
+    height:130px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:0;
+    border-radius:10px;
+    background:#06b6d4;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#status{
+    text-align:center;
+    margin-top:15px;
+    color:#22d3ee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>XTINHIOS</h1>
+
+    <div class="info">
+        Gửi từ: xtinhdz8@gmail.com
+    </div>
+
+    <input
+        id="receiver"
+        type="email"
+        placeholder="Nhập email người nhận"
+    >
+
+    <textarea
+        id="content"
+        placeholder="Nhập nội dung tin nhắn..."
+    ></textarea>
+
+    <button onclick="sendMail()">
+        TIẾP TỤC
+    </button>
+
+    <div id="status"></div>
+
+</div>
+
+<script>
+function sendMail(){
+
+    const receiver =
+        document.getElementById("receiver").value.trim();
+
+    const content =
+        document.getElementById("content").value.trim();
+
+    const status =
+        document.getElementById("status");
+
+    if(receiver === ""){
+        status.textContent = "❌ Hãy nhập email người nhận.";
+        return;
+    }
+
+    if(!receiver.includes("@")){
+        status.textContent = "❌ Email không hợp lệ.";
+        return;
+    }
+
+    if(content === ""){
+        status.textContent = "❌ Hãy nhập nội dung.";
+        return;
+    }
+
+    const subject = "Tin nhắn từ XTINHIOS";
+
+    const url =
+        "mailto:" +
+        encodeURIComponent(receiver) +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(
+            "Admin : XtinhIOS VIP\n\n" +
+            content
+        );
+
+    status.textContent =
+        "Đang mở ứng dụng email...";
+
+    setTimeout(function(){
+        window.location.href = url;
+    },500);
+}
+</script>
+
+</body>
+</html>
